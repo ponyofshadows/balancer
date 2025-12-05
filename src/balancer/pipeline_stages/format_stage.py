@@ -233,7 +233,7 @@ class FormatStage:
             has_cache_to_use = True
 
             for dataline in datalines:
-                if reaction_count <= COMPACT_THRESHOLD:
+                if reaction_count < COMPACT_THRESHOLD:
                     if dataline.line_type is LineType.REACTION:
                         reaction_count += 1
                     else:
@@ -247,7 +247,7 @@ class FormatStage:
                     yield dataline
 
             if has_cache_to_use:
-                if reaction_count > COMPACT_THRESHOLD:
+                if reaction_count >= COMPACT_THRESHOLD:
                     compact = True
                 yield from dataline_caches
                     
