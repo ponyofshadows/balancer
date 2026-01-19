@@ -58,5 +58,10 @@ include = [
     "src/balancer/templates/input_template.md",
 ]
 
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.18.0",
+]
+
 [project.scripts]
 balancer = "balancer.__main__:main"
