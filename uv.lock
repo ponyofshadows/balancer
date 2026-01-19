@@ -34,7 +34,7 @@ wheels = [
 
 [[package]]
 name = "reaction-balancer"
-version = "2.0.7"
+version = "2.0.8"
 source = { editable = "." }
 dependencies = [
     { name = "openpyxl" },

@@ -107,6 +107,7 @@ def parse_reaction(raw_reaction:str)-> Optional[Reaction]:
                 if c_type is C.DIGIT:
                     if last_c_type is C.LOWER:
                         if last_c == 'g':
+                            reversed_stoichs.pop()
                             state = State.MASS
                         else:
                             raise ParseError(
@@ -170,6 +171,7 @@ def parse_reaction(raw_reaction:str)-> Optional[Reaction]:
                 elif c_type is C.SPACE:
                     if last_c_type is C.LOWER:
                         if last_c == 'g':
+                            reversed_stoichs.pop()
                             state = State.MASS
                         else:
                             raise ParseError(
