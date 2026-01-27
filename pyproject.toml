@@ -1,6 +1,6 @@
 [project]
 name = "reaction-balancer"
-version = "2.0.8"
+version = "2.0.9"
 description = "Balance chemical equations and generate printable forms"
 readme = "README.md"
 license = "MIT"

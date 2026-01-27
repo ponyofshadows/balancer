@@ -5,7 +5,7 @@
 FE-1024-1
     - La0.9FeAsO 1 g <- La2O3 + Fe + As + La
 Ni-1024-1   Balance using only La and Ni.
-    - <LaNi> La3Ni2O7 2g <- La(NO3)3 + Ni(NO3)2(H2O)6 
+    - <LaNi> La3Ni2O7 2g <- La(NO3)3(H2O)6 + Ni(NO3)2(H2O)6 
 Precursor-FE-1024
     - FeSe <- Fe[Inno Chem 3N] + 5.4321g Se[Alfa 5N]
 
