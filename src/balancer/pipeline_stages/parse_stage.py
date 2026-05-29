@@ -319,8 +319,8 @@ def parse_reaction(raw_reaction:str)-> Optional[Reaction]:
                 if c_type is C.UPPER:
                     if last_c_type is C.LOWER:
                         reversed_basis.append(c+last_c)
-                    elif last_c_type is C.UPPER:
-                        reversed_basis.append(last_c)
+                    elif last_c_type is C.UPPER or last_c_type is C.R_ANGLE or last_c_type is C.SPACE:
+                        reversed_basis.append(c)
                     c_next()
                 elif c_type is C.LOWER:
                     if last_c_type is not C.LOWER:
@@ -333,6 +333,11 @@ def parse_reaction(raw_reaction:str)-> Optional[Reaction]:
                                 "optionally followed by a single lowercase letter.",)
 
                 elif c_type is C.L_ANGLE:
+                    if last_c_type is C.LOWER:
+                        raise ParseError(
+                                explanation="Invalid element symbol in the basis <...>:",
+                                hint=last_c
+                                )
                     c_next()
                     state = State.FORMULA
                 elif c_type is C.SPACE:
