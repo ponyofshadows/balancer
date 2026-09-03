@@ -10,6 +10,7 @@ T = TypeVar("T")
 @dataclass(slots=True)
 class Context:
     title: Optional[str]=None
+    families: set[str]=field(default_factory=set)
 
 class Bundle(NamedTuple):
     context: Context

@@ -4,7 +4,6 @@ from typing import Iterator
 
 from ..pipeline_contracts import Context, Bundle, LineType, DataLine, SubstanceResult, ReactionResult, Style, Cell, Block
 
-from functools import lru_cache
 
 
 # ======== styles ========

@@ -180,7 +180,6 @@ def mass(stoichs:list, mole_masses:list, input_masses:iterator[Optional[Rational
 
 def balancer(reaction:Reaction)->Optional[ReactionResult]:
     basis = reaction.basis
-    reactant_cnt = len(reaction.reactants)
     reactant_matrix = Matrix.hstack(*[to_vector(basis, reactant.elements_stoich) for reactant in reaction.reactants])
     product_vector = to_vector(basis, reaction.product.elements_stoich)
     reactant_product_stoich = solve_reaction(
@@ -201,6 +200,7 @@ def balancer(reaction:Reaction)->Optional[ReactionResult]:
     *reactants_mole_mass, product_mole_mass = reactant_product_mole_mass
     *reactants_stoich, product_stoich = reactant_product_stoich
     *reactants_mass, product_mass = reactant_product_mass
+
 
     return ReactionResult(
             SubstanceResult(
@@ -234,12 +234,14 @@ class ComputeStage:
     """ balance the reaction """
     def process(self, bundle: Bundle)->Bundle:
         datalines=bundle.stream
+        families = bundle.context.families
 
         def stream():
             for dataline in datalines:
                 if dataline.line_type is LineType.REACTION:
                     raw_reaction = dataline.data.raw
                     try:
+                        families.add("".join(element for element in dataline.data.basis))
                         dataline.data = balancer(dataline.data)
                     except ComputeError as e:
                         e = ComputeError(

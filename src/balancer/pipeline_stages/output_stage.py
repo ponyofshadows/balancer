@@ -47,7 +47,8 @@ def block_consumer(q:Queue, context:Context):
             q.task_done()
             set_col_width(ws,col_width)
             output_basename = context.title
-            save(wb, output_basename)
+            output_families = context.families
+            save(wb, output_basename, output_families)
             break
         elif block is ERROR:
             q.task_done()
@@ -78,11 +79,14 @@ def set_col_width(ws:Worksheet, col_width:dict[int,float]):
         ws.column_dimensions[get_column_letter(col)].width = width
 
 
-def save(wb:Workbook, basename: str):
+def save(wb:Workbook, basename: str, families: set[str]):
+    families_str = ", ".join(sorted(families))
+    if len(families_str) > 40:
+        families_str = families_str[:20] + "..." + families_str[:-20]
     if basename is None:
-        filename = f"{datetime.now().strftime('%Y-%m-%d')}.xlsx"
+        filename = f"{datetime.now().strftime('%Y-%m-%d')} -- {families_str}.xlsx"
     else:
-        filename = f"{basename}.xlsx"
+        filename = f"{basename} -- {families_str}.xlsx"
     output_path = Path(OUTPUT_DIR) / filename
     try:
         try:
