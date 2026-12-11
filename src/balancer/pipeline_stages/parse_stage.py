@@ -375,16 +375,17 @@ def parse_reaction(raw_reaction:str)-> Optional[Reaction]:
                 hint=", ".join(product_formulas)
                 )
 
-        if not reversed_reactants:
-            raise ParseError(
-                hint="No reactants were found in this reaction line."
-                    )
-
         if reversed_basis:
             basis = dict.fromkeys(reversed(reversed_basis))
         else:
-            basis = reversed_products[0].elements_stoich
-            
+            basis = dict.fromkeys(
+                reversed_products[0].elements_stoich
+            )
+            for reactant in reversed(reversed_reactants):
+                basis.update(
+                    dict.fromkeys(reactant.elements_stoich)
+                )
+   
 
         # let's go!
         return Reaction(

@@ -6,7 +6,7 @@ from balancer import Stage, Pipeline
 from balancer import InputStage, ParseStage, ComputeStage, FormatStage, OutputStage
 
 def main()->None:
-    parser = argparse.ArgumentParser(description="Balancer 2.0 — Chemical equation balancer")
+    parser = argparse.ArgumentParser(description="Balancer  — Chemical equation balancer")
     parser.add_argument(
         "input_file",
         nargs="?",
